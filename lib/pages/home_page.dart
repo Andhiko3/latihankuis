@@ -29,7 +29,6 @@ class HomePage extends StatelessWidget {
       "deskripsi": "Nasi goreng spesial dengan telur, ayam, dan sayuran.",
     },
   ];
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -47,7 +46,6 @@ class HomePage extends StatelessWidget {
           ),
         ],
       ),
-
       body: Padding(
         padding: EdgeInsets.all(12),
         child: GridView.builder(

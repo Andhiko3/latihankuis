@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 class OrderPage extends StatefulWidget {
-
   final String nama;
   final int harga;
   final String gambar;
@@ -15,166 +14,183 @@ class OrderPage extends StatefulWidget {
   });
 
   @override
-  _OrderPageState createState() => _OrderPageState();
+  State<OrderPage> createState() => _OrderPageState();
 }
 
 class _OrderPageState extends State<OrderPage> {
 
-  int jumlah = 1;
+  int quantity = 1;
+
+  void tambah() {
+    setState(() {
+      quantity++;
+    });
+  }
+
+  void kurang() {
+    if (quantity > 1) {
+      setState(() {
+        quantity--;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
 
-    int total = widget.harga * jumlah;
+    int totalHarga = widget.harga * quantity;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.nama),
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black,
-        elevation: 1,
+        title: Text("Detail Pesanan"),
+        backgroundColor: Colors.green,
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Image.asset(
-              widget.gambar,
-              width: double.infinity,
-              height: 250,
-              fit: BoxFit.cover,
-            ),
-            Padding(
-              padding: EdgeInsets.all(20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    widget.nama,
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  SizedBox(height: 8),
-                  Text(
-                    "Rp ${widget.harga}",
-                    style: TextStyle(
-                      fontSize: 20,
-                      color: Colors.orange,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  SizedBox(height: 15),
-                  Text(
-                    widget.deskripsi,
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.grey[700],
-                      height: 1.5,
-                    ),
-                  ),
-                  SizedBox(height: 30),
-                  // JUMLAH PESAN
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "Jumlah Pesanan",
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
 
-                      Row(
-                        children: [
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [
+              Colors.green.shade200,
+              Colors.green.shade50,
+            ],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ),
+        ),
 
-                          IconButton(
-                            icon: Icon(Icons.remove_circle_outline),
-                            onPressed: () {
-                              if (jumlah > 1) {
-                                setState(() {
-                                  jumlah--;
-                                });
-                              }
-                            },
-                          ),
-
-                          Text(
-                            "$jumlah",
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-
-                          IconButton(
-                            icon: Icon(Icons.add_circle_outline),
-                            onPressed: () {
-                              setState(() {
-                                jumlah++;
-                              });
-                            },
-                          ),
-                        ],
-                      )
-                    ],
-                  ),
-                  SizedBox(height: 20),
-                  Divider(),
-                  SizedBox(height: 10),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "Total Harga",
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      Text(
-                        "Rp $total",
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.orange,
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  SizedBox(height: 30),
-
-                  // TOMBOL PESAN
-                  SizedBox(
-                    width: double.infinity,
-                    height: 50,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.orange,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                      ),
-                      onPressed: () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text("Pesanan berhasil dibuat"),
-                          backgroundColor: Colors.green,
-                          ),
-                        );
-                      },
-                      child: Text(
-                        "Pesan Sekarang",
-                        style: TextStyle(fontSize: 16),
-                      ),
-                    ),
-                  )
-                ],
+        child: SingleChildScrollView(
+          child: Center(
+            child: Card(
+              margin: EdgeInsets.all(20),
+              elevation: 8,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
               ),
-            )
-          ],
+
+              child: Padding(
+                padding: EdgeInsets.all(20),
+
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(15),
+                      child: Image.asset(
+                        widget.gambar,
+                        height: 180,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+
+                    SizedBox(height: 15),
+
+                    Text(
+                      widget.nama,
+                      style: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+
+                    SizedBox(height: 8),
+
+                    Text(
+                      "Rp ${widget.harga}",
+                      style: TextStyle(
+                        fontSize: 18,
+                        color: Colors.green[800],
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+
+                    SizedBox(height: 15),
+
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+
+                        IconButton(
+                          onPressed: kurang,
+                          icon: Icon(Icons.remove_circle),
+                          color: Colors.red,
+                          iconSize: 32,
+                        ),
+
+                        Text(
+                          quantity.toString(),
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+
+                        IconButton(
+                          onPressed: tambah,
+                          icon: Icon(Icons.add_circle),
+                          color: Colors.green,
+                          iconSize: 32,
+                        ),
+
+                      ],
+                    ),
+
+                    SizedBox(height: 10),
+
+                    Text(
+                      "Total: Rp $totalHarga",
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.green[900],
+                      ),
+                    ),
+
+                    SizedBox(height: 15),
+
+                    Text(
+                      widget.deskripsi,
+                      textAlign: TextAlign.center,
+                    ),
+
+                    SizedBox(height: 20),
+
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.green,
+                          padding: EdgeInsets.symmetric(vertical: 12),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+
+                        child: Text(
+                          "Pesan Sekarang",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                          ),
+                        ),
+
+                        onPressed: () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                "Pesan $quantity ${widget.nama} berhasil dibuat",
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+
+                  ],
+                ),
+              ),
+            ),
+          ),
         ),
       ),
     );
